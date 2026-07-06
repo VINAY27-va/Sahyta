@@ -1,0 +1,9 @@
+{
+  "appId": "com.sahyta.app",
+  "appName": "Sahyta",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

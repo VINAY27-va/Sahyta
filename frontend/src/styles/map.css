@@ -1,0 +1,318 @@
+/* =============================================
+   SAHYTA — Map & Leaflet light theme
+   ============================================= */
+
+.map-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.map-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-map);
+  background: var(--color-bg-sunken);
+}
+
+/* --- Leaflet controls --- */
+.leaflet-control-zoom a {
+  background: var(--color-bg-elevated) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border-strong) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--color-bg-sunken) !important;
+  color: var(--color-primary) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: var(--color-text-muted) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-bar {
+  border: none !important;
+  box-shadow: var(--shadow-md) !important;
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden;
+}
+
+/* --- Popups --- */
+.leaflet-popup-content-wrapper {
+  background: var(--color-bg-elevated) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border) !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--color-text-secondary) !important;
+}
+
+.popup-content {
+  padding: 4px 0;
+  min-width: 180px;
+}
+
+.popup-content h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--color-navy);
+}
+
+.popup-content p {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.popup-content .popup-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.popup-meta {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* Popup header row (icon + name + optional verified badge) */
+.popup-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.popup-header-row h3 {
+  margin: 0;
+}
+
+.popup-verified {
+  color: var(--color-success);
+  font-size: 0.8rem;
+}
+
+/* SOS active alert in worker popup */
+.popup-sos-alert {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+/* Occupancy progress bar */
+.popup-progress-track {
+  background: var(--color-bg-sunken);
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+
+.popup-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Popup links */
+.popup-link {
+  color: var(--color-info);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.popup-link:hover {
+  color: var(--color-primary);
+}
+
+/* Extra badge variant for prediction watch */
+.badge-watch { background: var(--color-warning-tint); color: var(--color-warning); }
+.badge-advisory { background: var(--color-primary-tint); color: var(--color-primary); }
+.badge-extreme { background: var(--color-danger-tint); color: var(--color-danger); }
+.badge-warning { background: var(--color-warning-tint); color: var(--color-warning); }
+
+/* --- Status chip --- */
+.map-status-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  z-index: 1000;
+  margin-top: 10px;
+  margin-left: 10px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+}
+
+.map-status-chip.online {
+  color: var(--color-success);
+  border-color: rgba(26, 127, 55, 0.35);
+}
+
+.map-status-chip.offline {
+  color: var(--color-danger);
+  border-color: rgba(217, 45, 32, 0.35);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--color-success);
+}
+
+.status-dot.online {
+  background: var(--color-success);
+  box-shadow: 0 0 6px rgba(26, 127, 55, 0.6);
+  animation: pulse-dot 2s infinite;
+}
+
+.status-dot.offline {
+  background: var(--color-danger);
+  box-shadow: 0 0 6px rgba(217, 45, 32, 0.6);
+}
+
+/* --- Layer control --- */
+.leaflet-control-layers {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--color-text) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.leaflet-control-layers-toggle {
+  background-color: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--radius-sm) !important;
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.leaflet-control-layers label {
+  color: var(--color-text) !important;
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+.leaflet-control-layers label:hover {
+  background: var(--color-bg-sunken);
+  border-radius: 4px;
+}
+
+.leaflet-control-layers-separator {
+  border-color: var(--color-border) !important;
+}
+
+/* --- Markers --- */
+.sos-marker-icon {
+  position: relative;
+}
+
+.sos-marker-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  background: rgba(217, 45, 32, 0.4);
+  border-radius: 50%;
+  animation: markerPulse 1.5s ease-in-out infinite;
+}
+
+.custom-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  border: 2px solid #fff;
+}
+
+.marker-sos { background: var(--color-danger); }
+.marker-camp { background: var(--color-success); }
+.marker-route-safe { background: var(--color-success); }
+.marker-route-blocked { background: var(--color-danger); }
+.marker-route-flooded { background: var(--color-info); }
+.marker-route-damaged { background: var(--color-warning); }
+.marker-worker { background: var(--color-info); }
+.marker-resource { background: var(--color-purple); }
+
+/* --- Avatar markers --- */
+.leaflet-avatar-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.map-avatar-container {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.map-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.map-avatar-container.text-only {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+}

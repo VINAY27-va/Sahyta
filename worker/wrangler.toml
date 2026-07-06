@@ -1,0 +1,37 @@
+name = "sahyta-api"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "sahyta-db"
+database_id = "7883be4b-7bc7-4708-b6de-299b4664f05d" # Will be populated after `wrangler d1 create sahyta-db`
+
+# R2 Bucket for media uploads (photos, etc.)
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "sahyta-media"
+
+# KV Namespace for rate limiting
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "65e0c340aad04562b03ec43dd7fa6fed" # Will be populated after `wrangler kv namespace create RATE_LIMIT`
+preview_id = "65e0c340aad04562b03ec43dd7fa6fed" # Will be populated after `wrangler kv namespace create RATE_LIMIT --preview`
+
+# Environment variables (non-secret)
+[vars]
+ENVIRONMENT = "production"
+DEFAULT_RADIUS_KM = "50"
+CORS_ORIGIN = "*"
+
+# Secret: JWT_SECRET — set via `wrangler secret put JWT_SECRET`
+
+# Cron Triggers — Disaster Prediction Feeds
+[triggers]
+crons = [
+  "*/30 * * * *",  # USGS Earthquake feed (every 30 min)
+  "0 * * * *",     # IMD weather warnings (every hour)
+  "0 */6 * * *"    # GDACS global hazards (every 6 hours)
+]
+

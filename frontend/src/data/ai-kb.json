@@ -1,0 +1,77 @@
+{
+  "disasters": {
+    "flood": {
+      "prep": ["Move to higher ground immediately", "Store 3 days of drinking water", "Charge all devices", "Know the nearest relief camp location"],
+      "response": "Go immediately to the highest level of the building or nearby high ground. Do not walk or drive through floodwaters. Keep listening to weather alerts."
+    },
+    "earthquake": {
+      "prep": ["Stay away from windows", "Know your exit routes", "Store emergency kit"],
+      "response": "Drop to your knees, Cover your head and neck under a sturdy table, and Hold On. Avoid running outside while shaking is active."
+    },
+    "cyclone": {
+      "prep": ["Secure loose outdoor items", "Board windows", "Check shelter routes"],
+      "response": "Stay indoors in an interior room, away from windows. Keep your phone on low power mode and listen to emergency radio broadcasts."
+    },
+    "fire": {
+      "prep": ["Install smoke alarms", "Practice exit plans", "Keep fire extinguisher ready"],
+      "response": "Crawl low under smoke to find exit. Feel doors with the back of your hand before opening. Once outside, call emergency services and do not return."
+    },
+    "landslide": {
+      "prep": ["Check hillsides for movement", "Plant ground cover on slopes", "Have evacuation routes"],
+      "response": "Move away from the path of the slide. If evacuation is impossible, curl into a tight ball and protect your head."
+    },
+    "heatwave": {
+      "prep": ["Keep cool water handy", "Ensure proper ventilation", "Check fans/cooling system"],
+      "response": "Stay indoors between 11 AM and 4 PM. Drink plenty of water and ORS. Avoid high-protein food and alcohol."
+    },
+    "tsunami": {
+      "prep": ["Learn local evacuation zones", "Recognize signs like receding water", "Map routes inland"],
+      "response": "Move immediately inland and to high ground. If you see the water recede, run away from the beach. Do not wait for official warnings."
+    },
+    "chemical": {
+      "prep": ["Keep safety wear ready", "Know shelter-in-place rooms", "Learn warning siren patterns"],
+      "response": "Go indoors immediately. Close all windows, doors, and vents. Turn off air conditioners. Seal doors with wet towels."
+    },
+    "stampede": {
+      "prep": ["Identify crowd exit points", "Avoid dense bottlenecks", "Stay alert of crowd flow"],
+      "response": "Keep your hands in front of your chest like a boxer to create breathing space. Stay on your feet; if you fall, curl up to protect your head."
+    }
+  },
+  "first_aid": {
+    "bleeding": "Apply direct, firm pressure on the wound with a clean cloth or bandage. Elevate the bleeding limb above the heart level if possible.",
+    "fracture": "Immobilize the injured area using a splint or rolled-up newspaper. Do not try to realign the bone. Apply ice to reduce swelling.",
+    "cpr": "Place hands in center of chest and push hard and fast (100-120 compressions per minute). If trained, provide 2 breaths after every 30 compressions.",
+    "drowning": "Carefully remove the person from water. If not breathing, start CPR immediately. Warm them with dry clothes once stable.",
+    "burns": "Run cool (not cold) clean water over the burn for 10-15 minutes. Cover loosely with a sterile, non-stick bandage. Do not apply butter or oil.",
+    "hypothermia": "Move the person to a warm room. Remove wet clothing. Wrap them in warm blankets and offer warm, non-caffeinated drinks.",
+    "snakebite": "Keep the victim calm and restrict movement. Keep the bitten limb below heart level. Do not cut the wound or try to suck venom out. Seek antivenom immediately.",
+    "electrocution": "Ensure power source is turned off before touching the victim. Call emergency services. Check breathing; if absent, start CPR.",
+    "poisoning": "Identify the swallowed substance. If conscious, call poison control immediately. Do not induce vomiting unless explicitly instructed by a professional.",
+    "shock": "Lay the person flat on their back. Elevate their feet about 12 inches unless it causes pain. Keep them warm and comfortable."
+  },
+  "water_purification": [
+    "Boiling: Bring water to a rolling boil for at least 1 minute (3 minutes at high altitudes).",
+    "Chlorination/Bleach: Add 8 drops of unscented liquid household bleach (5-6% sodium hypochlorite) per gallon of water, stir, and wait 30 minutes.",
+    "Filtration: Use a portable water filter with a pore size of 0.2 microns or smaller.",
+    "SODIS: Fill clean plastic PET bottles with clear water and leave them in direct sunlight for 6 hours."
+  ],
+  "shelter_building": [
+    "Select stable ground away from dry riverbeds, cliffs, or unstable slopes.",
+    "Tarp Shelter: Tie a rope between two trees, drape a tarp over it, and peg the corners down.",
+    "A-Frame Lean-to: Prop a sturdy ridgepole on two branches, lean smaller branches along the sides, and cover with leafy debris."
+  ],
+  "emergency_kit": [
+    "3 days of drinking water (4 litres per person per day)",
+    "Non-perishable food (biscuits, energy bars, canned items)",
+    "First aid kit, prescription medicines, and personal hygiene items",
+    "Flashlight, spare batteries, and a battery-powered radio",
+    "Matchboxes/lighters in a waterproof container",
+    "Whistle to signal for help",
+    "Multi-tool knife and basic repair tape"
+  ],
+  "special_populations": {
+    "elderly": "Ensure they have their daily prescription medications, walking aids/glasses, and a written emergency contact list.",
+    "children": "Keep children calm, explain the situation simply, provide comforting toys/games, and write emergency contact info on their clothing.",
+    "disabled": "Establish a personal support network. Plan for power-dependent medical devices (have backup batteries) and coordinate transport needs."
+  }
+}

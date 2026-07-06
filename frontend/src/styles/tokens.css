@@ -1,0 +1,106 @@
+/* =============================================
+   SAHYTA — Design Tokens
+   Humanitarian light theme
+   ============================================= */
+
+:root {
+  /* --- Brand: emergency red-orange --- */
+  --color-primary: #e8491d;
+  --color-primary-light: #ff6a3c;
+  --color-primary-dark: #c23710;
+  --color-primary-tint: #fdece5;
+  --color-primary-glow: rgba(232, 73, 29, 0.28);
+
+  /* --- Institutional navy (trust / headings / bands) --- */
+  --color-navy: #16385c;
+  --color-navy-dark: #0e2740;
+  --color-navy-tint: #e8eef5;
+
+  /* --- Semantic (AA on white) --- */
+  --color-danger: #d92d20;
+  --color-danger-tint: #fdebe9;
+  --color-danger-glow: rgba(217, 45, 32, 0.3);
+  --color-success: #1a7f37;
+  --color-success-tint: #e6f4ea;
+  --color-warning: #b45309;
+  --color-warning-tint: #fdf3e1;
+  --color-info: #1d5fc2;
+  --color-info-tint: #e8f0fb;
+  --color-purple: #7c3aed;
+  --color-purple-tint: #f1eafd;
+
+  /* --- Surfaces: warm neutrals --- */
+  --color-bg: #faf8f5;
+  --color-bg-elevated: #ffffff;
+  --color-bg-card: #ffffff;
+  --color-bg-sunken: #f2ede6;
+  --color-bg-glass: rgba(255, 255, 255, 0.86);
+  --color-bg-input: #ffffff;
+  --color-border: #e7e1d8;
+  --color-border-strong: #d6cec2;
+  --color-border-focus: rgba(232, 73, 29, 0.45);
+
+  /* --- Ink --- */
+  --color-text: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-muted: #8a847c;
+  --color-text-inverse: #ffffff;
+
+  /* --- Type --- */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Sora', 'Inter', -apple-system, sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', 'Inter', sans-serif;
+
+  /* --- Radii --- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* --- Shadows: soft, warm-tinted --- */
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.06), 0 1px 4px rgba(28, 25, 23, 0.05);
+  --shadow-md: 0 4px 14px rgba(28, 25, 23, 0.08);
+  --shadow-lg: 0 12px 32px rgba(28, 25, 23, 0.14);
+  --shadow-glow: 0 4px 20px var(--color-primary-glow);
+  --shadow-danger-glow: 0 0 0 6px rgba(217, 45, 32, 0.14), 0 6px 20px rgba(217, 45, 32, 0.3);
+
+  /* --- Motion --- */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Spacing --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --- Z scale --- */
+  --z-map: 1;
+  --z-landing: 50;
+  --z-panel: 100;
+  --z-header: 200;
+  --z-sos: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+/* Reduced motion kill-switch.
+   The SOS button is exempted in shell.css with a gentle opacity
+   pulse — it must remain findable in an emergency. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.sos-button),
+  *:not(.sos-button)::before,
+  *:not(.sos-button)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

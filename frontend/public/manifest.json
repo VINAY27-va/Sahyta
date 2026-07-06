@@ -1,0 +1,27 @@
+{
+  "name": "SAHYTA",
+  "short_name": "SAHYTA",
+  "description": "India's Disaster Management & Relief Coordination Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#e8491d",
+  "background_color": "#faf8f5",
+  "categories": ["emergency", "government", "safety"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%23faf8f5'/%3E%3Ctext x='96' y='118' font-family='Arial' font-weight='900' font-size='44' fill='%2316385c' text-anchor='middle'%3ESAHYTA%3C/text%3E%3Ccircle cx='96' cy='55' r='18' fill='%23e8491d'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%23faf8f5'/%3E%3Ctext x='256' y='314' font-family='Arial' font-weight='900' font-size='118' fill='%2316385c' text-anchor='middle'%3ESAHYTA%3C/text%3E%3Ccircle cx='256' cy='146' r='48' fill='%23e8491d'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

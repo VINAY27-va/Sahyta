@@ -38,6 +38,8 @@ export default function SidePanel({
   setDrawnPoints,
   simpleMode,
   setSimpleMode,
+  theme,
+  setTheme,
   focusOnMap,
 }) {
   const [alerts, setAlerts] = useState([]);
@@ -873,6 +875,28 @@ export default function SidePanel({
                   onChange={(e) => setSimpleMode(e.target.checked)}
                 />
               </label>
+
+              <div style={{ marginTop: '16px', borderTop: '1px solid var(--color-border)', paddingTop: '16px' }}>
+                <span className="layer-toggle-label" style={{ display: 'block', marginBottom: '8px', fontSize: '0.85rem', fontWeight: 600 }}>
+                  Theme Mode
+                </span>
+                <div style={{ display: 'flex', gap: '8px' }}>
+                  <button 
+                    className={`btn ${theme === 'cream' ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                    onClick={() => setTheme('cream')}
+                  >
+                    🥛 Cream
+                  </button>
+                  <button 
+                    className={`btn ${theme === 'light-off' ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                    onClick={() => setTheme('light-off')}
+                  >
+                    🔌 Light-off
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}

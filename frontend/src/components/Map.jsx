@@ -15,6 +15,7 @@ export default function MapComponent({
   setDrawMode,
   drawnPoints = [],
   setDrawnPoints,
+  theme,
 }) {
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
@@ -104,8 +105,17 @@ export default function MapComponent({
       maxZoom: 19,
     });
 
-    // Default to standard OSM
-    osmStandard.addTo(map);
+    // Default based on theme
+    const activeTheme = localStorage.getItem('sahyta_theme') || 'light-off';
+    if (activeTheme === 'light-off') {
+      darkMatter.addTo(map);
+    } else {
+      osmStandard.addTo(map);
+    }
+
+    // Save references to toggle them later
+    map._osmStandard = osmStandard;
+    map._darkMatter = darkMatter;
 
     // Layer control
     const baseLayers = {
@@ -350,6 +360,26 @@ export default function MapComponent({
       map.remove();
     };
   }, []);
+
+  // Sync map base layer with active theme
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    if (map._osmStandard && map._darkMatter) {
+      if (theme === 'light-off') {
+        if (map.hasLayer(map._osmStandard)) {
+          map.removeLayer(map._osmStandard);
+        }
+        map.addLayer(map._darkMatter);
+      } else {
+        if (map.hasLayer(map._darkMatter)) {
+          map.removeLayer(map._darkMatter);
+        }
+        map.addLayer(map._osmStandard);
+      }
+    }
+  }, [theme]);
 
   // Trigger reloading data when visibility changes
   useEffect(() => {

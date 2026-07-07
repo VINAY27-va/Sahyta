@@ -36,6 +36,19 @@ function AppContent() {
     localStorage.setItem('sahyta_simple_mode', simpleMode ? 'true' : 'false');
   }, [simpleMode]);
 
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('sahyta_theme') || 'light-off';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('sahyta_theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', theme === 'light-off' ? '#121110' : '#faf8f5');
+    }
+  }, [theme]);
+
   // Exposed leaflet map ref
   const mapRef = useRef(null);
 
@@ -236,7 +249,7 @@ function AppContent() {
 
       {screen === 'landing' ? (
         <Suspense fallback={<div className="app-loading" />}>
-          <LandingPage onEnter={() => setScreen('auth')} />
+          <LandingPage onEnter={() => setScreen('auth')} theme={theme} setTheme={setTheme} />
         </Suspense>
       ) : screen === 'auth' ? (
         <Auth onAuthSuccess={handleLoginSuccess} showToast={showToast} />
@@ -258,9 +271,11 @@ function AppContent() {
                     background: `${getRoleColor(user)}18`,
                     color: getRoleColor(user),
                     borderColor: `${getRoleColor(user)}40`,
+                    borderWidth: 1,
+                    borderStyle: 'solid',
                   }}
                 >
-                  {getRoleIcon(user)} {user.name.split(' ')[0]} — {getRoleLabel(user)}
+                  {getRoleIcon(user)} {getRoleLabel(user)}
                 </span>
               )}
               <button className="header-btn" title="Logout" onClick={handleLogout}>
@@ -288,6 +303,7 @@ function AppContent() {
             setDrawnPoints={setDrawnPoints}
             simpleMode={simpleMode}
             setSimpleMode={setSimpleMode}
+            theme={theme}
           />
 
           <AnimatePresence>
@@ -310,6 +326,8 @@ function AppContent() {
             setDrawnPoints={setDrawnPoints}
             simpleMode={simpleMode}
             setSimpleMode={setSimpleMode}
+            theme={theme}
+            setTheme={setTheme}
             focusOnMap={focusOnMap}
           />
           )}

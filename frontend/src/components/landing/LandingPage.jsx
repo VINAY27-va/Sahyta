@@ -10,12 +10,12 @@ import StatsSection from './StatsSection';
 import CtaSection from './CtaSection';
 import LandingFooter from './LandingFooter';
 
-export default function LandingPage({ onEnter }) {
+export default function LandingPage({ onEnter, theme, setTheme }) {
   const scrollRef = useRef(null);
 
   return (
     <div ref={scrollRef} className="landing-root">
-      <LandingNav onEnter={onEnter} />
+      <LandingNav onEnter={onEnter} theme={theme} setTheme={setTheme} />
       <HeroSection onEnter={onEnter} />
       <NameSection scrollerRef={scrollRef} />
       <MissionSection scrollerRef={scrollRef} />

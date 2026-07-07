@@ -1,7 +1,7 @@
 import React from 'react';
-import { Shield } from 'lucide-react';
+import { Shield, Sun, Moon } from 'lucide-react';
 
-export default function LandingNav({ onEnter }) {
+export default function LandingNav({ onEnter, theme, setTheme }) {
   const handleScrollTo = (e, id) => {
     e.preventDefault();
     const element = document.querySelector(id);
@@ -31,13 +31,31 @@ export default function LandingNav({ onEnter }) {
           <a href="#stats" onClick={(e) => handleScrollTo(e, '#stats')} className="landing-menu-link">
             Metrics
           </a>
+
+          <button
+            className="btn btn-secondary btn-sm"
+            onClick={() => setTheme(theme === 'cream' ? 'light-off' : 'cream')}
+            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 12px' }}
+            title={theme === 'cream' ? 'Switch to Dark Mode' : 'Switch to Cream Mode'}
+          >
+            {theme === 'cream' ? <Moon size={14} /> : <Sun size={14} />}
+            <span>{theme === 'cream' ? 'Light-off' : 'Cream'}</span>
+          </button>
+
           <button className="btn btn-primary btn-sm" onClick={onEnter}>
             Enter Platform
           </button>
         </div>
 
-        <div style={{ display: 'none' }} className="mobile-only-btn">
-          {/* Fallback button for very small mobile, visible elements handle it */}
+        <div className="landing-mobile-toggle">
+          <button
+            className="btn btn-secondary btn-sm"
+            onClick={() => setTheme(theme === 'cream' ? 'light-off' : 'cream')}
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '6px 10px' }}
+            title={theme === 'cream' ? 'Switch to Dark Mode' : 'Switch to Cream Mode'}
+          >
+            {theme === 'cream' ? <Moon size={14} /> : <Sun size={14} />}
+          </button>
         </div>
         
         {/* On mobile, standard Enter Platform CTA is shown on Hero and CTA sections */}

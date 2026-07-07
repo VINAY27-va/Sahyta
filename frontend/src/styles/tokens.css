@@ -91,6 +91,56 @@
   --z-toast: 500;
 }
 
+/* --- Warm dark theme (Light-off / Lights-out) --- */
+[data-theme="light-off"] {
+  /* Brand: slightly brighter for dark background contrast */
+  --color-primary: #f05424;
+  --color-primary-light: #ff7f59;
+  --color-primary-dark: #c23710;
+  --color-primary-tint: #361a14;
+  --color-primary-glow: rgba(240, 84, 36, 0.3);
+
+  /* Institutional navy / blue */
+  --color-navy: #7ba4cf;
+  --color-navy-dark: #9fc1e3;
+  --color-navy-tint: #142336;
+
+  /* Semantic (AA contrast) */
+  --color-danger: #f04438;
+  --color-danger-tint: #381614;
+  --color-danger-glow: rgba(240, 68, 56, 0.3);
+  --color-success: #34c759;
+  --color-success-tint: #14321c;
+  --color-warning: #f79009;
+  --color-warning-tint: #382414;
+  --color-info: #3ca0f0;
+  --color-info-tint: #142538;
+  --color-purple: #a855f7;
+  --color-purple-tint: #2a1b3d;
+
+  /* Surfaces: warm dark neutrals */
+  --color-bg: #121110;
+  --color-bg-elevated: #1a1817;
+  --color-bg-card: #1c1a19;
+  --color-bg-sunken: #0c0b0b;
+  --color-bg-glass: rgba(26, 24, 23, 0.85);
+  --color-bg-input: #151413;
+  --color-border: #2c2826;
+  --color-border-strong: #3d3733;
+  --color-border-focus: rgba(240, 84, 36, 0.45);
+
+  /* Ink */
+  --color-text: #f5f2eb;
+  --color-text-secondary: #c2bbae;
+  --color-text-muted: #8c8375;
+  --color-text-inverse: #121110;
+
+  /* Shadows: darker, soft */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 4px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.8);
+}
+
 /* Reduced motion kill-switch.
    The SOS button is exempted in shell.css with a gentle opacity
    pulse — it must remain findable in an emergency. */

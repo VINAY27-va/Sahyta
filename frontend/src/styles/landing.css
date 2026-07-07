@@ -200,9 +200,41 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
+  min-height: auto;
   text-align: center;
   position: relative;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* --- Entrance animations (triggered by IntersectionObserver) --- */
+@keyframes nameFadeUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+@keyframes nameUnderlineWipe {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.name-section-outer .name-glyph,
+.name-section-outer .name-transliteration,
+.name-section-outer .name-meaning-wrap,
+.name-section-outer .name-desc {
+  opacity: 0;
+}
+
+.name-section-outer.name-animate-in .name-glyph,
+.name-section-outer.name-animate-in .name-transliteration,
+.name-section-outer.name-animate-in .name-meaning-wrap,
+.name-section-outer.name-animate-in .name-desc {
+  animation: nameFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+.name-section-outer.name-animate-in .name-underline {
+  animation: nameUnderlineWipe 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
 }
 
 .name-devanagari-container {
@@ -224,7 +256,7 @@
   font-family: var(--font-display, inherit);
   font-size: clamp(1.5rem, 4vw, 2.5rem);
   font-weight: 800;
-  color: var(--color-navy-dark);
+  color: var(--color-primary);
   margin-bottom: 8px;
   min-height: 2.8rem;
   display: flex;
@@ -265,52 +297,140 @@
 }
 
 /* Mission / Pillars Section */
+.mission-section-outer {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mission-section-inner {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
 .mission-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 32px;
   margin-top: 48px;
 }
 
 @media (max-width: 900px) {
   .mission-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 
 .pillar-card {
+  position: relative;
   background: var(--color-bg-card);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 32px 24px;
+  padding: 40px 32px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 20px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  opacity: 0;
 }
 
+/* Scroll-triggered Entrance Animation */
+@keyframes pillarFadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mission-section-outer.mission-animate-in .pillar-card {
+  animation: pillarFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Hover Accent Borders */
+.pillar-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillar-card:nth-child(1)::after { background: var(--color-danger); }
+.pillar-card:nth-child(2)::after { background: var(--color-info); }
+.pillar-card:nth-child(3)::after { background: var(--color-success); }
+
+.pillar-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-glass);
+}
+
+.pillar-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Icon Box Custom Accents */
 .pillar-icon-box {
-  background: var(--color-primary-tint);
-  color: var(--color-primary);
-  padding: 12px;
+  padding: 14px;
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillar-icon-box.icon-danger {
+  background: var(--color-danger-tint);
+  color: var(--color-danger);
+}
+.pillar-icon-box.icon-info {
+  background: var(--color-info-tint);
+  color: var(--color-info);
+}
+.pillar-icon-box.icon-success {
+  background: var(--color-success-tint);
+  color: var(--color-success);
+}
+
+.pillar-card:hover .pillar-icon-box {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.pillar-card:hover .pillar-icon-box.icon-danger {
+  background: var(--color-danger);
+  color: var(--color-text-inverse);
+  box-shadow: 0 4px 12px var(--color-danger-glow);
+}
+.pillar-card:hover .pillar-icon-box.icon-info {
+  background: var(--color-info);
+  color: var(--color-text-inverse);
+  box-shadow: 0 4px 12px var(--color-info-tint);
+}
+.pillar-card:hover .pillar-icon-box.icon-success {
+  background: var(--color-success);
+  color: var(--color-text-inverse);
+  box-shadow: 0 4px 12px var(--color-success-tint);
 }
 
 .pillar-title {
   font-family: var(--font-display, inherit);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  color: var(--color-navy);
+  color: var(--color-navy-dark);
   margin: 0;
 }
 
 .pillar-desc {
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--color-text-secondary);
   margin: 0;
 }
@@ -534,4 +654,17 @@
 
 .footer-disclaimer-band p {
   margin: 0;
+}
+
+/* Responsive Theme Toggle */
+.landing-mobile-toggle {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .landing-mobile-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
 }
